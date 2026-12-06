@@ -67,8 +67,10 @@ class App {
 	 * @return array
 	 */
 	public function action_links( array $links ): array {
+		// The settings screen's address under whichever menu it was registered in, so that menu item is highlighted.
+		$settings     = menu_page_url( 'nhrsmm-settings', false );
 		$plugin_links = [
-			'<a href="' . esc_url( admin_url( 'options-general.php?page=nhrsmm-settings' ) ) . '">' . esc_html__( 'Settings', 'nhrrob-smart-media-manager' ) . '</a>',
+			'<a href="' . esc_url( '' !== $settings ? $settings : admin_url( 'admin.php?page=nhrsmm-settings' ) ) . '">' . esc_html__( 'Settings', 'nhrrob-smart-media-manager' ) . '</a>',
 			'<a href="' . esc_url( admin_url( 'upload.php?page=nhrsmm-media-library' ) ) . '">' . esc_html__( 'Smart Library', 'nhrrob-smart-media-manager' ) . '</a>',
 		];
 		return array_merge( $links, $plugin_links );

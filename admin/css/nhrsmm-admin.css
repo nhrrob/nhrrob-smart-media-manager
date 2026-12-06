@@ -5,33 +5,34 @@
 
 /* ── DESIGN TOKENS ─────────────────────────────────────────── */
 .nhrsmm {
-    --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
+    --font-sans: var(--nhr-font, -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif);
     --font-mono: ui-monospace, 'Menlo', monospace;
 
-    /* Brand */
+    /* Brand. Colours, radius and font read a shared --nhr-* variable first, so
+       another plugin can give every NHR screen one look; unset, the fallback shows. */
     --brand-900: #0f0f1a;
-    --brand-800: #1a1a2e;
-    --brand-700: #252545;
-    --brand-600: #3a3a6e;
-    --brand-100: #e8e8f8;
-    --brand-50:  #f4f4fc;
+    --brand-800: var(--nhr-primary, #1a1a2e);
+    --brand-700: var(--nhr-primary-hover, #252545);
+    --brand-600: var(--nhr-primary, #3a3a6e);
+    --brand-100: var(--nhr-soft, #e8e8f8);
+    --brand-50:  var(--nhr-soft, #f4f4fc);
 
     /* Neutrals */
-    --gray-900: #1a1a1a;
+    --gray-900: var(--nhr-text, #1a1a1a);
     --gray-800: #2c2c2c;
     --gray-700: #3f3f3f;
     --gray-600: #555;
-    --gray-500: #737373;
+    --gray-500: var(--nhr-muted, #737373);
     --gray-400: #9e9e9e;
-    --gray-300: #c8c8c8;
-    --gray-200: #e2e2e2;
+    --gray-300: var(--nhr-border-strong, #c8c8c8);
+    --gray-200: var(--nhr-border, #e2e2e2);
     --gray-150: #ebebeb;
-    --gray-100: #f3f3f3;
-    --gray-50:  #f9f9f9;
-    --white:    #fff;
+    --gray-100: var(--nhr-bg, #f3f3f3);
+    --gray-50:  var(--nhr-sunken, #f9f9f9);
+    --white:    var(--nhr-surface, #fff);
 
     /* Text and marks on a brand, AI or image fill: stays white in the dark theme */
-    --on-accent: #fff;
+    --on-accent: var(--nhr-on-primary, #fff);
 
     /* Semantic */
     --color-danger:     #c0392b;
@@ -43,9 +44,9 @@
     --color-info:       #1d4ed8;
     --color-info-bg:    #eff6ff;
 
-    /* AI accent */
-    --ai-from: #667eea;
-    --ai-to:   #764ba2;
+    /* AI accent, also the top strip and logo: the shared gradient when one is set */
+    --ai-from: var(--nhr-grad-a, #667eea);
+    --ai-to:   var(--nhr-grad-b, #764ba2);
 
     /* Transparency */
     --white-a10: rgba(255, 255, 255, 0.10);
@@ -74,9 +75,9 @@
 
     /* Radius */
     --radius-sm:   4px;
-    --radius-md:   6px;
-    --radius-lg:   10px;
-    --radius-xl:   14px;
+    --radius-md:   var(--nhr-radius, 6px);
+    --radius-lg:   var(--nhr-radius, 10px);
+    --radius-xl:   var(--nhr-radius, 14px);
     --radius-full: 9999px;
 
     /* Borders */
@@ -3080,28 +3081,30 @@ body.nhrsmm-media-page .wrap {
 /* ── DARK THEME ─────────────────────────────────────────────── */
 
 /* theme.js sets data-nhrsmm-theme on <html>: the saved choice, otherwise the OS setting.
+   It also puts the shared `nhr-app` class and `data-theme` on <body>, so shared --nhr-*
+   values reach the app and the modals portalled to <body>.
    Neutrals are inverted (--white is the surface), so rules written with tokens need no
    dark variant; only the exceptions are listed below the token block. */
 :root[data-nhrsmm-theme="dark"] .nhrsmm {
     color-scheme: dark;
 
-    --brand-800: #6d5efc;
-    --brand-700: #b9adff;
-    --brand-600: #8a7cff;
-    --brand-100: rgba(138, 124, 255, 0.32);
-    --brand-50:  rgba(138, 124, 255, 0.14);
-    --gray-900: #f1f2f7;
+    --brand-800: var(--nhr-primary, #6d5efc);
+    --brand-700: var(--nhr-primary-hover, #b9adff);
+    --brand-600: var(--nhr-primary, #8a7cff);
+    --brand-100: var(--nhr-soft, rgba(138, 124, 255, 0.32));
+    --brand-50:  var(--nhr-soft, rgba(138, 124, 255, 0.14));
+    --gray-900: var(--nhr-text, #f1f2f7);
     --gray-800: #e7e9f2;
     --gray-700: #cfd3e0;
     --gray-600: #b4b9cb;
-    --gray-500: #9aa1b8;
+    --gray-500: var(--nhr-muted, #9aa1b8);
     --gray-400: #7c839b;
-    --gray-300: #4a5068;
-    --gray-200: #363b50;
+    --gray-300: var(--nhr-border-strong, #4a5068);
+    --gray-200: var(--nhr-border, #363b50);
     --gray-150: #2a2e3f;
-    --gray-100: #232737;
-    --gray-50:  #1f2230;
-    --white:    #1b1e2b;
+    --gray-100: var(--nhr-bg, #232737);
+    --gray-50:  var(--nhr-sunken, #1f2230);
+    --white:    var(--nhr-surface, #1b1e2b);
     --color-danger:     #f97066;
     --color-danger-bg:  rgba(240, 68, 56, 0.14);
     --color-success:    #32d583;
@@ -3116,11 +3119,11 @@ body.nhrsmm-media-page .wrap {
 
 /* The page around the app, so it is not a dark panel in a light frame */
 :root[data-nhrsmm-theme="dark"] body.nhrsmm-page {
-    background: #14161f;
+    background: var(--nhr-bg, #14161f);
 }
 
 :root[data-nhrsmm-theme="dark"] body.nhrsmm-page #wpfooter {
-    color: #9aa1b8;
+    color: var(--nhr-muted, #9aa1b8);
 }
 
 /* Brand as text on the dark surface needs the light violet, not the fill violet */

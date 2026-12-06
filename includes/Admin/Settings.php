@@ -26,12 +26,22 @@ class Settings {
 	}
 
 	/**
-	 * Adds the settings page under the Settings menu.
+	 * Adds the settings page under the Settings menu, or the menu the shared filter names.
 	 *
 	 * @return void
 	 */
 	public function register_menu(): void {
-		add_options_page(
+		/**
+		 * Filters the menu this screen sits under: '' keeps it under Settings, a
+		 * parent menu's slug moves it there (one menu for several plugins).
+		 *
+		 * @param string $parent Parent menu slug, or ''.
+		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- shared by every NHR plugin, so it can't carry this one's prefix.
+		$parent = (string) apply_filters( 'nhr_admin_parent_menu', '' );
+
+		add_submenu_page(
+			'' === $parent ? 'options-general.php' : $parent,
 			__( 'NHR Smart Media', 'nhrrob-smart-media-manager' ),
 			__( 'NHR Smart Media', 'nhrrob-smart-media-manager' ),
 			'manage_options',

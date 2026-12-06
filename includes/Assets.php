@@ -127,6 +127,8 @@ class Assets {
 			wp_enqueue_script( 'nhrsmm-app' );
 
 			$settings = Core\Options::get();
+			// The settings screen under whichever menu it was registered in.
+			$settings_url = menu_page_url( 'nhrsmm-settings', false );
 			wp_localize_script(
 				'nhrsmm-app',
 				'nhrsmmConfig',
@@ -136,7 +138,7 @@ class Assets {
 					'mediaUploadNonce' => wp_create_nonce( 'media-form' ),
 					'adminUrl'         => esc_url( admin_url() ),
 					'pluginUrl'        => esc_url( NHRSMM_URL ),
-					'settingsUrl'      => esc_url( admin_url( 'options-general.php?page=nhrsmm-settings' ) ),
+					'settingsUrl'      => esc_url( '' !== $settings_url ? $settings_url : admin_url( 'admin.php?page=nhrsmm-settings' ) ),
 					'connectorsUrl'    => esc_url( admin_url( 'options-connectors.php' ) ),
 					'defaultView'      => sanitize_key( $settings['default_view'] ?? 'grid' ),
 					'thumbSize'        => sanitize_key( $settings['thumbnail_size'] ?? 'medium' ),

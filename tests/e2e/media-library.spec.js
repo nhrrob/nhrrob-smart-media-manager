@@ -113,7 +113,7 @@ test.describe( 'Smart Media Library', () => {
 	} );
 
 	test( 'settings page mounts the settings React app', async ( { page } ) => {
-		await page.goto( '/wp-admin/options-general.php?page=nhrsmm-settings' );
+		await page.goto( '/wp-admin/admin.php?page=nhrsmm-settings' );
 		await expect( page.locator( '#nhrsmm-settings-app' ) ).toBeVisible();
 	} );
 
