@@ -141,6 +141,8 @@ For filled icons: source from `icons/filled/`, name as `<name>-filled`.
 
 **Dark theme:** `admin/src/theme.js` (`initTheme()` in both entry files, `<ThemeToggle />` in the top bar and settings header) sets `data-nhrsmm-theme` on `<html>`, not on the app root, because modals and menus are portalled to `<body>`. The dark block at the end of `nhrsmm-admin.css` only remaps tokens: neutrals are inverted and `--white` is the surface. So: use `var(--on-accent)`, never `var(--white)`, for text or marks on a brand, AI-gradient or image-overlay fill; and avoid new hard-coded colours, since they will not flip.
 
+**Shared look:** `theme.js` also puts the class `nhr-app` and `data-theme` (the theme in use) on `<body>`, for the same portal reason, so another NHR plugin can set shared `--nhr-*` variables there. The brand steps (`--brand-800`/`600` primary, `--brand-700` hover, `--brand-100`/`50` soft), `--ai-from`/`--ai-to` (gradient), `--white` (surface), `--gray-50` (sunken), `--gray-100` (background), `--gray-200`/`300` (borders), `--gray-900` (text), `--gray-500` (muted), `--on-accent`, `--radius-md`/`lg`/`xl` and `--font-sans` read a `--nhr-*` variable first, with today's value as the fallback in both themes; unset, nothing changes. If `window.nhrUi.theme` is `light`, `dark` or `system`, it wins over the saved choice and `<ThemeToggle />` renders nothing. The `nhr_admin_parent_menu` filter can move the settings screen out of Settings; links use `admin.php?page=nhrsmm-settings`, which works under either.
+
 ## Frontend Entry Points
 
 | Entry | Mount | JS Config global |
