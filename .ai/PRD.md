@@ -64,6 +64,7 @@ Settings live in one option (`nhrsmm_settings`). Everything else uses core stora
 - **PHP 7.4:** no union types, no PHP 8 syntax.
 - **Multisite:** folders and settings are per site (taxonomy terms and a per-site option). Uninstall loops every site. No Network Admin screen.
 - **Extension hooks (1.4.0):** the `nhrsmm_enqueue` action (fired before the Smart Library or settings script is enqueued, with its handle, so another plugin's script prints first), the `nhrsmm_media_query_args` filter (`$args, $params`, the Smart Library list query), and the JS filters `nhrsmm.settingsTabs` (`{ slug, label, icon, component }` entries), `nhrsmm.detailsPanel` (components rendered in the details panel with `{ file, inTrash }`) and `nhrsmm.searchPlaceholder`. Neutral: no other plugin is named. Add a hook only when another plugin needs it.
+- **Shared look (1.5.0):** `theme.js` puts `nhr-app` and `data-theme` on `<body>` (the modals are portalled there); brand, gradient, neutrals, radius and font read `--nhr-*` variables first, with the 1.4.0 values as fallback; `window.nhrUi.theme` can fix the theme and hide the toggle. The `nhr_admin_parent_menu` filter can move the settings page; its links come from `menu_page_url()`. Nothing sets these unless another NHR plugin does, so on its own both screens are pixel-identical to 1.4.0.
 
 ## 4. Release 1.1.0
 

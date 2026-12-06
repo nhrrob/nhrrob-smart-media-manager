@@ -4,7 +4,7 @@ Tags: media library folders, media folders, gallery, alt text, ai
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,10 @@ To rebuild the JavaScript assets: `npm install && npm run build`
 
 == Changelog ==
 
+= 1.5.0 =
+* New: The Smart Library and its settings page can take their colours, corner radius, font and theme from shared `--nhr-*` CSS variables, and the settings page can move to another admin menu through the `nhr_admin_parent_menu` filter. Without them they look and sit exactly as before.
+* Fix: The Settings link on the plugins list and in the Smart Library opens the settings page under whichever menu it sits in, and highlights that menu item.
+
 = 1.4.0 =
 * New: Hooks for developers: the `nhrsmm_enqueue` action, the `nhrsmm_media_query_args` filter, and the `nhrsmm.settingsTabs`, `nhrsmm.detailsPanel` and `nhrsmm.searchPlaceholder` JavaScript filters.
 * Fix: The settings page fits narrow screens: one column, and the tabs scroll sideways.
@@ -201,6 +205,9 @@ To rebuild the JavaScript assets: `npm install && npm run build`
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+The Smart Library and its settings can follow a shared admin look and menu. On its own nothing changes. No settings change.
 
 = 1.4.0 =
 Hooks that let other plugins add to the Smart Library and its settings. Nothing changes for you.
