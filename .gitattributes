@@ -55,7 +55,6 @@ bin/                    export-ignore
 .circleci/config.yml    export-ignore
 dependencies.yml        export-ignore
 Gruntfile.js            export-ignore
-package.json            export-ignore
 phpunit.xml             export-ignore
 phpunit.xml.dist        export-ignore
 multisite.xml           export-ignore
