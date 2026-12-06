@@ -2,92 +2,60 @@
 
 Step-by-step release procedure for **NHR Smart Media Manager**.
 
+**A release happens on a tag push, never on a version bump.** Pushing the tag `vX.Y.Z` runs `.github/workflows/deploy.yml`: the 10up deploy to WordPress.org, then the GitHub release for that tag, with this version's `readme.txt` changelog as its notes. Don't create the GitHub release by hand.
+
 ## Versioning
 
 - **Minor release:** increment third digit — `1.0.0` → `1.0.1`
 - **Feature release:** increment second digit — `1.0.0` → `1.1.0`
 
-## Step 0: Sync local branches
+## Step 0: Start from `main`
+
+Everything to be released is merged into `main` through pull requests first.
 
 ```bash
 git checkout main && git pull origin main
-git checkout dev && git pull origin dev
-git checkout dev
+git checkout -b release/X.Y.Z
 ```
-
-## Prerequisites
-
-- On `dev` branch
-- No uncommitted changes
 
 ## Step 0.4: PHP Compatibility gate
 The **PHP Compatibility** workflow (`.github/workflows/php.yml`) must be green on the release PR: PHPCS with PHPCompatibilityWP, and on every PHP version from 7.4 up a syntax check, the unit tests (8.1+) and the runtime smoke test (`wp eval-file .github/ci/smoke.php`). The newest, not yet released PHP version is allowed to fail, but read its log.
 
-## Step 0.5: Generate release zip
+## Step 1: Version bump
 
-Run the full release script — it lints, tests, builds, runs PCP, and produces the zip:
+On the `release/X.Y.Z` branch, update the version in **four places**:
+
+1. `nhrrob-smart-media-manager.php` — `Version:` header line
+2. `nhrrob-smart-media-manager.php` — `const VERSION = 'X.Y.Z';`
+3. `readme.txt` — `Stable tag: X.Y.Z`
+4. `package.json` — `"version"`
+
+Add a changelog entry at the top of `== Changelog ==` in `readme.txt`, following the existing format, and one under `== Upgrade Notice ==`.
+
+## Step 2: Test the zip, then the PR
+
+Run the full release script — it lints, runs the unit and e2e tests, builds, runs Plugin Check, and makes the zip with `wp dist-archive` (which follows `.distignore`):
 
 ```bash
 npm run release
 ```
 
-For a quick zip without tests (e.g. hotfix iteration):
+For a quick zip without tests: `npm run build:zip`.
 
-```bash
-npm run build:zip
-```
+Install the zip over the released version on a local site with sample data: settings kept, the Smart Library and settings screens load in light and dark, no console errors.
 
-Both run `composer dump-autoload --no-dev` before zipping — regenerates the autoloader without dev package references (fixes the myclabs autoloader bug) without removing any vendor packages. Dev autoloads are restored at the end with `composer dump-autoload`.
+Then commit (`Release X.Y.Z`), push the branch and open a pull request into `main`. The PR runs the PHP Compatibility checks plus **Run Plugin Check**, **Semgrep + PHPStan** and **Endpoint authorization probe**. All must be green before merging (`gh pr checks <number> --watch`).
 
-## Step 1: Version bump
-
-Update the version string in **three places**:
-
-1. `nhrrob-smart-media-manager.php` — `Version:` header line
-2. `nhrrob-smart-media-manager.php` — `const version = 'X.Y.Z';`
-3. `readme.txt` — `Stable tag: X.Y.Z`
-
-Add changelog entry in `readme.txt` under `== Changelog ==`:
-
-```
-= X.Y.Z =
-* Feature: Description.
-* Fix: Description.
-```
-
-## Step 2: Commit and PR
-
-```bash
-git add nhrrob-smart-media-manager.php readme.txt
-git commit -m "Chore: Bump version to X.Y.Z"
-git push origin dev
-# Create PR to main via GitHub CLI or Web UI
-```
-
-The PR runs three checks, the same as the Database Cleaner plugin: **Run Plugin Check**, **Semgrep + PHPStan** and **Endpoint authorization probe** (the last two are the jobs of the Security Review workflow). All three must be green before merging (`gh pr checks <number> --watch`).
-
-## Step 3: Approval and merge
+## Step 3: Approval, merge, tag
 
 **Wait for explicit user approval before proceeding.** Do NOT merge until the user says "yes" or "proceed".
 
-Once approved:
+Once approved, merge the PR, then:
 
 ```bash
 git checkout main && git pull origin main
-```
-
-## Step 4: Tag and publish
-
-```bash
-git tag -a vX.Y.Z -m "Release version X.Y.Z"
+git tag vX.Y.Z
 git push origin vX.Y.Z
-gh release create vX.Y.Z --title "X.Y.Z" --notes "Changelog notes here"
 ```
 
-## Step 5: Post-release sync
-
-```bash
-git checkout dev
-git merge main
-git push origin dev
-```
+Watch the tag's workflow run: the WordPress.org deploy and the GitHub release must both succeed, and https://wordpress.org/plugins/nhrrob-smart-media-manager/ must show the new version.

@@ -190,7 +190,7 @@ A PR to `main` shows the **PHP Compatibility** checks (`PHPCS (WPCS + PHPCompati
 | `plugin-check.yml` | PR to `main` | Plugin Check on the repo checkout; dev-file notices (`hidden_files`, `.ai`, `.github`, `CLAUDE.md`) ignored |
 | `security.yml` | PR to `main`, manual | Semgrep `p/php`, PHPStan level 0 (`.github/security/phpstan.neon`), and the endpoint probe: every plugin REST route and AJAX action called as subscriber and anonymous with nonces forced valid; fails on any success response or attempted DB write |
 | `php.yml` | PR to `main`, manual | PHPCS with PHPCompatibilityWP (`testVersion` 7.4-), then per PHP version (7.4–8.5 required, 8.6 non-blocking until its GA): syntax check, PHPUnit (8.1+ only, PHPUnit 10 needs it), and `.github/ci/smoke.php` in a real WordPress (every GET route and read-only ability as admin; fails on any PHP notice from the plugin) |
-| `deploy.yml` | tag push | Deploy to WordPress.org |
+| `deploy.yml` | tag push | Deploy to WordPress.org, then the GitHub release for the tag (notes from the readme's changelog) |
 
 `.github/security/` is copied from `nhrrob-options-table-manager` (the reference). Run the probe locally:
 `python3 .github/security/probe.py --wp "wp --path=$HOME/Sites/smm-shots" --script "$PWD/.github/security/endpoint-probe.php"` (with `PROBE_PLUGIN_DIR` set to the plugin's directory on that site).
@@ -199,4 +199,4 @@ Semgrep flags any `echo` whose expression contains a value derived from `$_GET`/
 
 ## Skills
 
-- `/release_plugin` — version bump, PR, tag, publish procedure
+- `/release_plugin` — release procedure (`.ai/skills/release_plugin.md`): version bump on a `release/X.Y.Z` branch, PR into `main`, then the `vX.Y.Z` tag push deploys to WordPress.org and makes the GitHub release
