@@ -188,6 +188,7 @@ Revisit only on real user requests. Anything here is still free if it ever ships
 - **Name and tags (2026-10-05):** display name **NHR Smart Media Manager – Media Library Folders & AI Alt Text**; in-app title stays "Smart Media Manager". Tags: `media library folders, media folders, gallery, alt text, ai`.
 - **Folder Gallery is a headline feature (2026-10-06):** it has its own readme section, FAQ entry, screenshot and the `gallery` tag (which took the place of `file manager`). It is described as a gallery that follows a folder, not as a full gallery plugin: no lightbox, captions layout or album pages.
 - **The slug, text domain, `nhrsmm` prefixes and REST namespace never change.**
+- Contributors start from issues labelled `help wanted`, which Robin adds after checking an issue; every other new issue is labelled `needs-triage` by `.github/workflows/triage.yml` (Robin, 2026-12-16).
 
 ## 8. Sources
 
