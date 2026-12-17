@@ -3,7 +3,7 @@
 ## Issues
 
 - **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
-- **Reviews:** how a pull request is reviewed, step by step: `.ai/skills/review_pr.md`. Robin merges.
+- **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Commands
 
@@ -192,4 +192,13 @@ Semgrep flags any `echo` whose expression contains a value derived from `$_GET`/
 
 ## Skills
 
-- `/release_plugin` — version bump, PR, tag, publish procedure
+- Releases follow the shared `plugin-release` skill (`nhrrob/.github`, turned on in `.claude/settings.json`).
+
+## Reviews
+
+A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
+
+- **Branch:** pull requests go into `dev`. Merging into `dev` leaves the issue open until the release.
+- **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
+- **Commands:** the lint, coding-standards and test commands in this file.
+- **A "no"** is recorded in `.ai/PRD.md`.
