@@ -2,7 +2,7 @@
 Contributors: nhrrob
 Tags: media library folders, media folders, gallery, alt text, ai
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.3.0
 License: GPLv2 or later
